@@ -1,0 +1,137 @@
+import matplotlib.pyplot as plt
+import matplotlib.image as mpimg
+
+print("==============================================")
+print("💖 SELAMAT DATANG DI TPBABES: TEMUKAN UHMM TEMAN HIDUP KAMU (?) 💖")
+print("==============================================")
+
+nama_user = input("Namanya siapa nihh gantenk/cantik?: ")
+umur_user = int(input("Umurnya berapa nih?: "))
+gender_user = input("Kamu kaum adam atau hawa? (L/P): ").upper()
+fakultas_user = input("Fakul mana yaa?: ").upper()
+
+love_languages = ["Word of affirmation", "Quality time", "Physical touch", "Receiving gifts", "Acts of service"]
+
+print("\nPilih Love Language kamu:")
+print("1.", love_languages[0])
+print("2.", love_languages[1])
+print("3.", love_languages[2])
+print("4.", love_languages[3])
+print("5.", love_languages[4])
+
+try:
+    pilihan_love = int(input("Masukkan angka (1-5): "))
+    if 1 <= pilihan_love <= 5:
+        lovlang_user = love_languages[pilihan_love - 1]
+    else:
+        print("Pilihan tidak valid! Default: Word of affirmation")
+        lovlang_user = "Word of affirmation"
+except:
+    print("Input tidak valid! Default: Word of affirmation")
+    lovlang_user = "Word of affirmation"
+
+print(f"\nHalo {nama_user}! Yuk cari TPBABES kamu! 💕")
+print("Kalo kamu tertarik, ketik 'y' aja yah, terus kalo gak mau, ketik 'n' buat skip.\n")
+
+database = [
+    ["Ravena", 19, "P", "FITB", "Word of affirmation", "@ravena123", "https://www.haibunda.com/moms-life/20230814191805-76-313165/profil-jihyo-twice-yang-akan-rilis-album-zone-jadi-trainee-sejak-usia-8-tahun"],       
+    ["Lewis", 20, "L", "STEI", "Quality time", "@lewis123", "ban.jpg"],                              
+    ["Kayra", 21, "P", "FTMD", "Physical touch", "@kayra123", "jihyo.jpeg"],                               
+    ["Matthew", 22, "L", "SAPPK", "Receiving gifts", "@matthew123", "ban.jpg"],                               
+    ["Nadia", 20, "P", "FSRD", "Acts of service", "@nadia123", "jihyo.jpeg"],                                  
+    ["Ken", 21, "L", "FTSL", "Word of affirmation", "@ken123", "ban.jpg"],                               
+    ["Zahra", 20, "P", "FMIPA", "Quality time", "@zahra123", "jihyo.jpeg"],                         
+    ["Daffa", 22, "L", "SBM", "Physical touch", "@daffa123", "ban.jpg"],                           
+    ["Felicia", 21, "P", "SF", "Acts of service", "@felicia123", "jihyo.jpeg"],                      
+    ["Kenzo", 23, "L", "FTI", "Receiving gifts", "@kenzo123", "ban.jpg"]                             
+]
+
+if gender_user == "L":
+    lawan_gender = "P"
+elif gender_user == "P":
+    lawan_gender = "L"
+else:
+    print("Gender tidak valid, gunakan hanya L atau P.")
+    exit()
+
+disukai = []
+
+index = 0
+while index < len(database):
+    orang = database[index]
+    nama, umur, gender, fakultas, love, ig, foto = orang
+
+    if gender == lawan_gender:
+        print("=====================================")
+        print("Nama       :", nama)
+        print("Umur       :", umur)
+        print("Fakultas   :", fakultas)
+        print("Love Lang. :", love)
+
+        try:
+            img = mpimg.imread(foto)
+            plt.imshow(img)
+            plt.axis("off")
+            plt.title(f"{nama}, {umur} tahun\n{fakultas} - {love}")
+            plt.show()
+        except:
+            print("(Hmm fotonya gagal dimuat, lanjut aja ya 😅)")
+
+        pilihan = input("Yang ini oke ga? (y/n): ").lower()
+
+        if pilihan == "y":
+            disukai.append(orang)
+            print(f"Okayy, disimpen yaa datanya buat dianalisis nantii💕\n")
+        elif pilihan == "n":
+            print("Yailahh di skip yee\n")
+        else:
+            print("Pilihan tidak dikenali, lanjut ke profil berikutnya...\n")
+    index += 1
+
+print("\n==============================================")
+print("💬 HMM COCOK GK YHH.. NIH ANALISISNYA 💬")
+print("==============================================\n")
+
+if len(disukai) == 0:
+    print("Kamu belum menemukan yang menarik kali ini 😢")
+else:
+    idx = 0
+    while idx < len(disukai):
+        nama, umur, gender, fakultas, love, ig, foto = disukai[idx]
+        print(f"🩷 {nama} ({umur} tahun, {fakultas}, love: {love})")
+
+        total_score = 0
+
+        if love == lovlang_user:
+            print(f" - Ih gemes love languagenya sama '{love}', bisa nyambung banget!")
+            total_score += 40
+        else:
+            print(f" - Yahh beda love languagenya ({lovlang_user} vs {love}), tapi nanti juga nyesuain kokk")
+            total_score += 20
+
+        selisih = abs(umur - umur_user)
+        if selisih <= 2:
+            print(f" - Umur hanyalah angka, cuma beda... {selisih} tahun sih, masih oke 👌")
+            total_score += 30
+        elif selisih <= 4:
+            print(f" - Cuma beda {selisih} tahun, masih cukup nyambung kokk 🙂")
+            total_score += 15
+        else:
+            print(f" - Umurnya beda {selisih} tahun, hmm bisa jadi beda pandangan hidup 🤔")
+            total_score += 5
+
+        if fakultas == fakultas_user:
+            print(f" - Sefakultas nihh, ({fakultas}), asoy tiap hari ketemu 💫")
+            total_score += 30
+        else:
+            print(f" - Fakultasnya beda sih... ({fakultas_user} vs {fakultas}), tapi... siapa yang peduli? 😜")
+            total_score += 15
+
+        print(f"💞 Persentase kecocokan: {total_score}%")
+        if total_score >= 60:
+            print(f"📱 Username Instagram {nama}: {ig} (langsung DM aja kidz 🤤😛)")
+        print()
+        idx += 1
+
+print("==============================================")
+print(f"🌟 Terima kasih {nama_user} udah nyoba program kami. Semoga bisa lanjut dan ga cuma deket pas TPB aja yak 😜")
